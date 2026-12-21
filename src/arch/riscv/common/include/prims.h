@@ -91,11 +91,11 @@ static inline void atomic_wb()
  * Compare and swap
  */
 #if (defined(ARCH_RISCV32))
-#define LR  "lr.w"
-#define SC  "sc.w"
+#define LR  "lr.w.aq"
+#define SC  "sc.w.rl"
 #elif (defined(ARCH_RISCV64))
-#define LR  "lr.d"
-#define SC  "sc.d"
+#define LR  "lr.d.aq"
+#define SC  "sc.d.rl"
 #else
 #error "Unsupported arch width"
 #endif
